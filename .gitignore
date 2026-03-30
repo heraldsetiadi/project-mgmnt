@@ -1,0 +1,19 @@
+# PHP files (not needed for GitHub Pages)
+app/
+public/
+*.php
+server.log
+
+# Data files (localStorage-based, no server needed)
+data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
