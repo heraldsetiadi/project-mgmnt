@@ -6,7 +6,7 @@ const Router = {
     },
 
     navigate(hash) {
-        window.location.hash = hash;
+        window.location.hash = '#' + hash;
     },
 
     parse() {
@@ -29,13 +29,13 @@ const Router = {
         const { page, params } = this.parse();
         const container = document.getElementById('app-container');
 
-        if (!Session.isLoggedIn() && page !== 'register') {
-            this.navigate('login');
+        if (!Session.isLoggedIn() && page !== 'register' && page !== 'login') {
+            window.location.hash = '#login';
             return;
         }
 
         if (Session.isLoggedIn() && (page === 'login' || page === 'register')) {
-            this.navigate('dashboard');
+            window.location.hash = '#dashboard';
             return;
         }
 
@@ -45,15 +45,18 @@ const Router = {
             handler(container, params);
         } else {
             if (Session.isLoggedIn()) {
-                this.navigate('dashboard');
+                window.location.hash = '#dashboard';
             } else {
-                this.navigate('login');
+                window.location.hash = '#login';
             }
         }
     },
 
     init() {
-        window.addEventListener('hashchange', () => this.handle());
+        if (!window.location.hash) {
+            window.location.hash = '#login';
+        }
         this.handle();
+        window.addEventListener('hashchange', () => this.handle());
     }
 };
